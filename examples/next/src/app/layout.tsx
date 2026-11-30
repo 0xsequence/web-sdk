@@ -16,12 +16,12 @@ export const metadata: Metadata = {
   description: 'Next.js example for the Sequence Web SDK'
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  const initialState = cookieToInitialState(config.wagmiConfig, headers().get('cookie'))
+  const initialState = cookieToInitialState(config.wagmiConfig, (await headers()).get('cookie'))
 
   return (
     <html lang="en">
